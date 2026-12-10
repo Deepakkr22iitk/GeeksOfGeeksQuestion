@@ -1,44 +1,28 @@
 class Solution {
   public:
-    int shortCycle(int V, vector<vector<int>>& edges) {
-        int m = edges.size(), ans = V + 1;
-        
-        vector<vector<int>> adj(V);
-        
-        for(int i = 0; i < m; i++) {
-            adj[edges[i][0]].push_back(edges[i][1]);
-            adj[edges[i][1]].push_back(edges[i][0]);
-        }
-        
-        for(int i = 0; i < V; i++) {
-            
-            vector<int> vis(V, -1);
-            queue<pair<int, int>> q;
-            
-            q.push({i, -1});
-            vis[i] = 0;
-            
-            while(!q.empty()) {
-                
-                int node = q.front().first, parent = q.front().second;
+    int shortCycle(vector<vector<int>>& adj) {
+        int n = adj.size();
+        int ans = INT_MAX;
+        for (int start = 0; start < n; start++) {
+            vector<int> dist(n, -1);
+            vector<int> parent(n, -1);
+            queue<int> q;
+            dist[start] = 0;
+            q.push(start);
+            while (!q.empty()) {
+                int u = q.front();
                 q.pop();
-                
-                for(auto nbr : adj[node]) {
-                    if(vis[nbr] == -1) {
-                        q.push({nbr, node});
-                        vis[nbr] = vis[node] + 1;
-                    } else if(nbr != parent) {
-                        ans = min(ans, vis[nbr] + vis[node] + 1);
+                for (int v : adj[u]) {
+                    if (dist[v] == -1) {
+                        dist[v] = dist[u] + 1;
+                        parent[v] = u;
+                        q.push(v);
+                    } else if (parent[u] != v) {
+                        ans = min(ans, dist[u] + dist[v] + 1);
                     }
                 }
-                
             }
-            
-            // cout << ans << endl;
         }
-        
-        if(ans > V) ans = -1;
-        
-        return ans;
+        return ans == INT_MAX ? -1 : ans;
     }
 };
