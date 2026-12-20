@@ -1,26 +1,28 @@
 class Solution {
   public:
-    int longestCommonSubstr(string& text1, string& text2) {
-        int n=text1.size(),m=text2.size();
-        vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
-        
-        for(int ind1 = 1; ind1 <= n; ind1++){
-            for(int ind2 = 1; ind2 <= m; ind2++){
-                if(text1[ind1 - 1] == text2[ind2 -1]) dp[ind1][ind2] =  1 + dp[ind1 - 1][ind2 - 1];
+    vector<vector<int>>dp;
+      int help(int i,int j,string &s1,string &s2)
+      {
+             if(i==s1.length() || j==s2.length()) return 0;
+             int &val=dp[i][j];
+             if(val!=-1) return val;
+             int ans=0;
+             if(s1[i]==s2[j]) ans=1+help(i+1,j+1,s1,s2);
+             else ans= 0;
+              return val=ans;
+      }
+        int longCommSubstr(string& s1, string& s2) {
 
-                else dp[ind1][ind2] = 0;
+          int n=s1.length(),m=s2.length();
+           dp=vector<vector<int>>(n+1,vector<int>(m+1,-1));
+           int ans=0;
+            for(int i=0;i<n;i++)
+            {
+                for(int j=0;j<m;j++)
+                {
+                    ans=max(ans,help(i,j,s1,s2));
+                }
             }
-        }
-        
-        int ans=0;
-        for(int ind1 = 1; ind1 <= n; ind1++){
-            for(int ind2 = 1; ind2 <= m; ind2++){
-                // cout<<dp[ind1][ind2]<<" ";
-                ans=max(ans,dp[ind1][ind2]);
-            }
-            // cout<<"\n";
-        }
-
-        return ans;
+            return ans;
     }
 };
